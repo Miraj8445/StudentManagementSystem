@@ -122,16 +122,26 @@ public class LoginScreen extends JFrame {
 //    }
 
     private void login() {
-
         String user = username.getText();
+        String pass = new String(password.getPassword());
 
-        // 🔥 MOCK LOGIN (sabko user bana do)
-        Session.role = "user";
-        Session.username = user; // optional (agar use karna ho)
-
-        JOptionPane.showMessageDialog(this, "Login Success ✅");
-
-        dispose();
-        new UserDashboard();
+        // 👑 Admin
+        if (user.equals("admin") && pass.equals("1234")) {
+            com.sms.utils.Session.role = "admin";
+            JOptionPane.showMessageDialog(this, "Admin Login Success ✅");
+            dispose();
+            new com.sms.ui.admin.AdminDashboard();
+        }
+        // 👤 User
+        else if (user.equals("user") && pass.equals("1234")) {
+            Session.role = "user";
+            JOptionPane.showMessageDialog(this, "User Login Success ✅");
+            dispose();
+            new UserDashboard(); // Ya fir SchoolSelectionScreen() if UserDashboard is skipped
+        }
+        // ❌ Invalid
+        else {
+            JOptionPane.showMessageDialog(this, "Invalid Login ❌");
+        }
     }
 }

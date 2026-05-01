@@ -12,29 +12,28 @@ public class StudentIdGenerator {
 
         String prefix = Session.schoolName.equals("Ideal Public School") ? "IPS" : "DM";
 
-        int count = 0;
-
-        try {
-            Connection con = DBConnection.connect();
-
-            PreparedStatement ps = con.prepareStatement(
-                    "SELECT COUNT(*) FROM students WHERE student_id LIKE ?"
-            );
-
-            ps.setString(1, prefix + "%");
-
-            ResultSet rs = ps.executeQuery();
-
-            if (rs.next()) {
-                count = rs.getInt(1);
+        try (Connection con = DBConnection.connect()) {
+            
+            // Start checking from 1 onwards to find the first available gap
+            for (int i = 1; i <= 9999; i++) {
+                String candidateId = prefix + "-" + String.format("%04d", i);
+                
+                String sql = "SELECT 1 FROM students WHERE student_id = ?";
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setString(1, candidateId);
+                    try (ResultSet rs = ps.executeQuery()) {
+                        if (!rs.next()) {
+                            // This ID is not in the database, so it's available
+                            return candidateId;
+                        }
+                    }
+                }
             }
-
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        int next = count + 1;
-
-        return prefix + "-" + String.format("%04d", next);
+        // Fallback or if all 9999 are taken (unlikely)
+        return prefix + "-9999";
     }
 }

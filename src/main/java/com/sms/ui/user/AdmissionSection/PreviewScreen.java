@@ -139,20 +139,80 @@ public class PreviewScreen extends JFrame {
     }
     private void saveStudent(String studentId) {
 
-        try {
-            java.sql.Connection con = com.sms.db.DBConnection.connect();
+        System.out.println("SAVE START");
+        String sql = "INSERT INTO students (" +
+                "student_id, name, dob, gender, aadhar, contact, whatsapp," +
+                "father_name, father_aadhar, mother_name, mother_aadhar," +
+                "village, post, ps, district, state, pin," +
+                "p_village, p_post, p_ps, p_district, p_state, p_pin," +
+                "previous_class, present_class, tc_submitted, medium, proof_of_age, category, rte," +
+                "bank_name, branch_name, account_no, ifsc, bpl, disadvantage, homeless," +
+                "photo_path, birth_cert_path, aadhar_path, tc_path" +
+                ") VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
-            java.sql.PreparedStatement ps = con.prepareStatement(
-                    "INSERT INTO students(student_id, name) VALUES (?, ?)"
-            );
+        try (java.sql.Connection con = com.sms.db.DBConnection.connect();
+             java.sql.PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, studentId);
-            ps.setString(2, com.sms.utils.StudentData.name);
+            int i = 1;
 
-            ps.executeUpdate();
+            ps.setString(i++, studentId);
+
+            ps.setString(i++, StudentData.name);
+            ps.setString(i++, com.sms.utils.DateUtils.formatDate(StudentData.dob));
+            ps.setString(i++, StudentData.gender);
+            ps.setString(i++, StudentData.aadhar);
+            ps.setString(i++, StudentData.contact);
+            ps.setString(i++, StudentData.whatsapp);
+
+            ps.setString(i++, StudentData.fatherName);
+            ps.setString(i++, StudentData.fatherAadhar);
+            ps.setString(i++, StudentData.motherName);
+            ps.setString(i++, StudentData.motherAadhar);
+
+            ps.setString(i++, StudentData.village);
+            ps.setString(i++, StudentData.post);
+            ps.setString(i++, StudentData.ps);
+            ps.setString(i++, StudentData.district);
+            ps.setString(i++, StudentData.state);
+            ps.setString(i++, StudentData.pin);
+
+            ps.setString(i++, StudentData.p_village);
+            ps.setString(i++, StudentData.p_post);
+            ps.setString(i++, StudentData.p_ps);
+            ps.setString(i++, StudentData.p_district);
+            ps.setString(i++, StudentData.p_state);
+            ps.setString(i++, StudentData.p_pin);
+
+            ps.setString(i++, StudentData.previousClass);
+            ps.setString(i++, StudentData.presentClass);
+            ps.setString(i++, StudentData.tcSubmitted);
+            ps.setString(i++, StudentData.medium);
+            ps.setString(i++, StudentData.proofOfAge);
+            ps.setString(i++, StudentData.category);
+            ps.setString(i++, StudentData.rte);
+
+            ps.setString(i++, StudentData.bankName);
+            ps.setString(i++, StudentData.branchName);
+            ps.setString(i++, StudentData.accountNo);
+            ps.setString(i++, StudentData.ifsc);
+            ps.setString(i++, StudentData.bpl);
+            ps.setString(i++, StudentData.disadvantage);
+            ps.setString(i++, StudentData.homeless);
+
+            ps.setString(i++, StudentData.photoPath);
+            ps.setString(i++, StudentData.birthCertPath);
+            ps.setString(i++, StudentData.aadharPath);
+            ps.setString(i++, StudentData.tcPath);
+
+            int rows = ps.executeUpdate();
+
+            System.out.println("Rows inserted: " + rows);
+
+            JOptionPane.showMessageDialog(null, "Full Data Saved ✅");
 
         } catch (Exception e) {
             e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Error: " + e.getMessage());
         }
     }
 }

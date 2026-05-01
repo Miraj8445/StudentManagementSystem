@@ -108,6 +108,10 @@ public class MainDashboard extends JFrame {
             new SelectClassForResult(); // ✅ yaha ye aayega
         });
         JButton studentBtn = createButton("Student");
+        studentBtn.addActionListener(e -> {
+            new StudentListScreen();
+            dispose();
+        });
 
         JButton paymentBtn = createButton("Payment History");
         JButton donationBtn = createButton("Donation");
